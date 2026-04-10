@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Harvest Bridge | South Bend Food Rescue Network</title>
+    <meta
+      name="description"
+      content="Harvest Bridge connects South Bend restaurants with local food pantries and shelters so surplus meals and ingredients can reach neighbors quickly."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-left" aria-hidden="true"></div>
+    <div class="ambient ambient-right" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="header-shell">
+        <a class="brand" href="#top" aria-label="Harvest Bridge home">
+          <span class="brand-mark">HB</span>
+          <span class="brand-copy">
+            <strong>Harvest Bridge</strong>
+            <span>South Bend Food Rescue Network</span>
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          Menu
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Primary">
+          <a href="#login">Login</a>
+          <a href="#network">Network</a>
+          <a href="#exchange">Exchange Board</a>
+          <a href="#matches">Smart Matches</a>
+          <a href="#join">Join</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero reveal">
+        <div class="hero-copy">
+          <p class="eyebrow">Local rescue, not landfill</p>
+          <h1>Connect South Bend restaurants with shelters and pantries in hours, not days.</h1>
+          <p class="hero-text">
+            Harvest Bridge is a simple coordination app for prepared food, produce, bakery items,
+            and pantry staples. Restaurants can post surplus quickly, while shelters and pantries
+            can flag urgent needs and claim the best-fit donation.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary" href="#exchange">View Exchange Board</a>
+            <a class="button button-secondary" href="#join">Become a Partner</a>
+          </div>
+
+          <dl class="impact-strip" aria-label="Impact snapshot">
+            <div>
+              <dt>18</dt>
+              <dd>Active South Bend partners</dd>
+            </div>
+            <div>
+              <dt>420+</dt>
+              <dd>Meals redirected this week</dd>
+            </div>
+            <div>
+              <dt>&lt; 90 min</dt>
+              <dd>Average match turnaround</dd>
+            </div>
+          </dl>
+        </div>
+
+        <aside class="hero-panel">
+          <div class="panel-card panel-card-highlight">
+            <p class="panel-label">Today's urgent need</p>
+            <h2>Hope Rescue Mission needs 40 boxed dinners before 7:00 PM.</h2>
+            <p>
+              Shelf-stable sides are covered. Protein-heavy prepared meals and sealed salads are
+              most useful tonight.
+            </p>
+            <button class="button button-primary" type="button" data-match-target="hope">
+              Find Best Donors
+            </button>
+          </div>
+
+          <div class="hero-mini-grid">
+            <article class="panel-card">
+              <p class="panel-label">Popular donation types</p>
+              <ul class="mini-list">
+                <li>Prepared meals</li>
+                <li>Fresh produce</li>
+                <li>Bakery surplus</li>
+              </ul>
+            </article>
+
+            <article class="panel-card">
+              <p class="panel-label">Coverage area</p>
+              <p class="mini-stat">South Bend, Mishawaka, Roseland, and Notre Dame corridor</p>
+            </article>
+          </div>
+        </aside>
+      </section>
+
+      <section class="login-section reveal" id="login">
+        <div class="section-heading">
+          <p class="eyebrow">Partner login</p>
+          <h2>Sign in as a restaurant, shelter, pantry, or coordinator.</h2>
+          <p>
+            This version uses demo accounts stored in the browser so each type of partner gets a
+            more app-like experience right away.
+          </p>
+        </div>
+
+        <div class="login-layout">
+          <form class="panel-card auth-form" id="login-form">
+            <h3>Login</h3>
+
+            <label class="field-label" for="login-email">Email</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="partner@harvestbridge.org"
+              required
+            />
+
+            <label class="field-label" for="login-password">Password</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="Enter password"
+              required
+            />
+
+            <button class="button button-primary" type="submit">Sign In</button>
+            <p class="form-response" id="login-response" aria-live="polite"></p>
+          </form>
+
+          <div class="panel-card session-card" id="session-card">
+            <p class="panel-label">Current session</p>
+            <h3 id="session-title">Not signed in</h3>
+            <p id="session-summary">
+              Sign in with a demo account to unlock role-aware guidance for posting food, claiming
+              donations, or coordinating pickups.
+            </p>
+            <div class="session-actions">
+              <button class="button button-secondary" type="button" id="logout-button" hidden>
+                Sign Out
+              </button>
+            </div>
+          </div>
+
+          <article class="panel-card demo-card">
+            <p class="panel-label">Demo credentials</p>
+            <div class="demo-accounts" id="demo-accounts">
+              <button class="demo-account" type="button" data-demo-email="restaurant@harvestbridge.org" data-demo-password="bridge123">
+                <strong>Restaurant</strong>
+                <span>restaurant@harvestbridge.org</span>
+                <span>Password: bridge123</span>
+              </button>
+              <button class="demo-account" type="button" data-demo-email="shelter@harvestbridge.org" data-demo-password="bridge123">
+                <strong>Shelter</strong>
+                <span>shelter@harvestbridge.org</span>
+                <span>Password: bridge123</span>
+              </button>
+              <button class="demo-account" type="button" data-demo-email="pantry@harvestbridge.org" data-demo-password="bridge123">
+                <strong>Pantry</strong>
+                <span>pantry@harvestbridge.org</span>
+                <span>Password: bridge123</span>
+              </button>
+              <button class="demo-account" type="button" data-demo-email="coordinator@harvestbridge.org" data-demo-password="bridge123">
+                <strong>Coordinator</strong>
+                <span>coordinator@harvestbridge.org</span>
+                <span>Password: bridge123</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="network-section reveal" id="network">
+        <div class="section-heading">
+          <p class="eyebrow">Partner network</p>
+          <h2>See who can give, who can receive, and who can move fast.</h2>
+          <p>
+            This MVP starts with example South Bend-area partners so teams can picture how the
+            network works before onboarding real organizations.
+          </p>
+        </div>
+
+        <div class="toolbar" role="tablist" aria-label="Network filters">
+          <button class="chip is-active" type="button" data-filter="all">All partners</button>
+          <button class="chip" type="button" data-filter="restaurant">Restaurants</button>
+          <button class="chip" type="button" data-filter="shelter">Shelters</button>
+          <button class="chip" type="button" data-filter="pantry">Pantries</button>
+        </div>
+
+        <div class="partner-grid" id="partner-grid" aria-live="polite"></div>
+      </section>
+
+      <section class="exchange-section reveal" id="exchange">
+        <div class="section-heading">
+          <p class="eyebrow">Exchange board</p>
+          <h2>Live-style offers and requests in one place.</h2>
+          <p>
+            Restaurants post what is available. Shelters and pantries post what they need. The app
+            keeps both sides visible so staff can coordinate without chasing text threads.
+          </p>
+        </div>
+
+        <div class="donation-composer panel-card">
+          <div class="board-heading">
+            <h3>Post a donation</h3>
+            <span class="status-pill">Restaurant and coordinator access</span>
+          </div>
+
+          <form class="donation-form" id="donation-form">
+            <label class="field-label" for="donation-title">Donation title</label>
+            <input
+              id="donation-title"
+              name="title"
+              type="text"
+              placeholder="24 boxed lunches"
+              required
+            />
+
+            <label class="field-label" for="donation-type">Food type</label>
+            <select id="donation-type" name="foodType" required>
+              <option value="Prepared meals">Prepared meals</option>
+              <option value="Produce">Produce</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Shelf-stable">Shelf-stable</option>
+            </select>
+
+            <div class="form-split">
+              <div>
+                <label class="field-label" for="donation-quantity">Quantity</label>
+                <input
+                  id="donation-quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  placeholder="24"
+                  required
+                />
+              </div>
+
+              <div>
+                <label class="field-label" for="donation-until">Available until</label>
+                <input
+                  id="donation-until"
+                  name="availableUntil"
+                  type="text"
+                  placeholder="6:30 PM"
+                  required
+                />
+              </div>
+            </div>
+
+            <label class="field-label" for="donation-distance">Pickup note or distance</label>
+            <input
+              id="donation-distance"
+              name="distance"
+              type="text"
+              placeholder="2.5 miles to downtown"
+              required
+            />
+
+            <label class="field-label" for="donation-notes">Packaging or handling notes</label>
+            <textarea
+              id="donation-notes"
+              name="notes"
+              rows="3"
+              placeholder="Sealed trays, refrigerated until pickup."
+              required
+            ></textarea>
+
+            <button class="button button-primary" type="submit">Publish Donation</button>
+            <p class="form-response" id="donation-response" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="board-layout">
+          <article class="board-column">
+            <div class="board-heading">
+              <h3>Available donations</h3>
+              <span class="status-pill">Restaurant offers</span>
+            </div>
+            <div class="board-list" id="offer-board" aria-live="polite"></div>
+          </article>
+
+          <article class="board-column">
+            <div class="board-heading">
+              <h3>Current requests</h3>
+              <span class="status-pill status-pill-soft">Shelter and pantry needs</span>
+            </div>
+            <div class="board-list" id="request-board" aria-live="polite"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="match-section reveal" id="matches">
+        <div class="section-heading">
+          <p class="eyebrow">Smart matches</p>
+          <h2>Suggested pairings based on food type, timing, and distance.</h2>
+          <p>
+            For now, matching is a browser-based rules engine. It highlights likely handoffs so a
+            coordinator can make the final call quickly.
+          </p>
+        </div>
+
+        <div class="match-layout">
+          <div class="match-controls panel-card">
+            <label class="field-label" for="request-select">Choose a request to match</label>
+            <select id="request-select" class="select-input" aria-label="Choose a request">
+              <option value="">Select a request</option>
+            </select>
+            <p class="match-help">
+              The app scores nearby donors with compatible surplus and enough quantity to help.
+            </p>
+          </div>
+
+          <div class="match-results panel-card" id="match-results">
+            <p class="empty-state">Select a request to see the strongest donor matches.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="join-section reveal" id="join">
+        <div class="section-heading">
+          <p class="eyebrow">Join the network</p>
+          <h2>Start with one restaurant, one pantry, and one shared pickup rhythm.</h2>
+          <p>
+            This demo includes the exact information a first version would collect from each
+            partner to make food rescue easier to coordinate.
+          </p>
+        </div>
+
+        <div class="join-grid">
+          <article class="panel-card signup-card">
+            <h3>For restaurants</h3>
+            <ul class="check-list">
+              <li>Post surplus in under 30 seconds</li>
+              <li>Tag items as prepared, produce, bakery, or shelf-stable</li>
+              <li>Show pickup window and packaging notes</li>
+            </ul>
+          </article>
+
+          <article class="panel-card signup-card">
+            <h3>For shelters and pantries</h3>
+            <ul class="check-list">
+              <li>Flag urgent meal gaps by time of day</li>
+              <li>Share refrigeration and reheating capacity</li>
+              <li>Claim or decline offers with one click</li>
+            </ul>
+          </article>
+
+          <form class="panel-card intake-form" id="intake-form">
+            <h3>Partner interest form</h3>
+
+            <label class="field-label" for="org-name">Organization name</label>
+            <input id="org-name" name="orgName" type="text" placeholder="South Bend Brew House" />
+
+            <label class="field-label" for="org-type">Organization type</label>
+            <select id="org-type" name="orgType">
+              <option value="Restaurant">Restaurant</option>
+              <option value="Shelter">Shelter</option>
+              <option value="Pantry">Pantry</option>
+            </select>
+
+            <label class="field-label" for="org-contact">Contact email</label>
+            <input
+              id="org-contact"
+              name="orgContact"
+              type="email"
+              placeholder="team@example.org"
+            />
+
+            <label class="field-label" for="org-notes">What can you offer or what do you need?</label>
+            <textarea
+              id="org-notes"
+              name="orgNotes"
+              rows="4"
+              placeholder="Prepared meals available after lunch service, weekdays."
+            ></textarea>
+
+            <button class="button button-primary" type="submit">Save Demo Submission</button>
+            <p class="form-response" id="form-response" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer reveal">
+      <div>
+        <p class="eyebrow">Harvest Bridge</p>
+        <h2>Keep good food moving across South Bend.</h2>
+      </div>
+      <div class="footer-copy">
+        <p>
+          Designed as a first-step coordination app for restaurants, food pantries, and shelters
+          in the South Bend area.
+        </p>
+        <p>Next phase ideas: real partner logins, SMS alerts, claim tracking, and route planning.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
